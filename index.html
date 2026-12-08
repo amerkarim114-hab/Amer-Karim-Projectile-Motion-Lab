@@ -34,7 +34,7 @@ function val(i){return parseFloat(document.getElementById(i).value)}
 function run(){
  var err=document.getElementById('err');err.textContent='';
  var v0=val('v0'),th=val('th'),h0=val('h0'),g=val('g'),r;
- try{r=Proj.solve(v0,th,h0,g);if(isNaN(r.T))throw new Error('Enter valid numbers')}catch(e){err.textContent=e.message;return}
+ try{r=Proj.solve(v0,th,h0,g);if(isNaN(r.T))throw new Error('Enter valid numbers')}catch(e){err.textContent=e.message;document.getElementById('st').innerHTML='';return}
  document.getElementById('st').innerHTML=Proj.steps(v0,th,h0,g).map(function(s){return '<li>'+s.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>'}).join('');
  var W=cv.width,Hh=cv.height,pad=40,xmin=Math.min(0,0),xmax=Math.max(r.R,1),ymax=Math.max(r.H,1);
  var sc=Math.min((W-2*pad)/xmax,(Hh-2*pad)/ymax);
